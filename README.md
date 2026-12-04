@@ -1,17 +1,16 @@
-# How to build
-## Initialize environment
-- Clone the pico-sdk and FreeRTOS pico kernel to a directory of your choice
-    - ```git clone https://github.com/RaspberryPi/pico-sdk --recurse-submodules```
-    - ```git clone https://github.com/raspberrypi/FreeRTOS-Kernel```
-- export PICO_SDK_PATH and FREERTOS_KERNEL_PATH as path variables
+# BLE passenger estimation
+## Purpose
+The goal is to use a raspberry pi pico 2w and its bluetooth module to check how
+many bluetooth devices are nearby. This information will be used to estimate how
+many people are nearby and derived from this, how full an MRT carriage is.
 
-## Build (only when CMakeLists.txt or FreeRTOSConfig.h is changed)
-- run buildCommand.sh
-
-## Compiling
-- run ```make``` from the build-pico2 folder
-
-## Flashing
-- press BOOTSEL on the pico while plugging the USB in
-- Copy the *.uf2 file in the picos file system
-- The pico will reboot and execute the code
+## Project-Structure
+```bash
+├── freeRTOS_basics
+│   └── "freeRTOS code, not used for project"
+├── micropython
+│   └── ble_scanner.py
+├── MQTT_and_display
+│   └── "MQTT server and visualization of data on a laptop"
+└── README.md
+```

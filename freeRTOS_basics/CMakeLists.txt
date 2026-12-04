@@ -18,7 +18,15 @@ target_link_libraries(blink
     FreeRTOS-Kernel
     FreeRTOS-Kernel-Heap4
     pico_cyw43_arch_none
+    pico_btstack_ble
+    pico_btstack_cyw43
+    hardware_flash
+)
+target_compile_definitions(blink PRIVATE
+    CYW43_ENABLE_BLUETOOTH=1
 )
 
+pico_enable_stdio_usb(blink 1)
+pico_enable_stdio_uart(blink 0)
 
 pico_add_extra_outputs(blink)
